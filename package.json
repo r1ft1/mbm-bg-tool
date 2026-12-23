@@ -1,0 +1,49 @@
+{
+  "name": "mbm-background-tool",
+  "productName": "Mabul Background Tool",
+  "version": "0.1.0",
+  "description": "Remove photo backgrounds and make white-background spin frames. Runs offline.",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac --dir",
+    "dist:win": "electron-builder --win",
+    "dist:mac-installer": "electron-builder --mac"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "uk.co.madebymabul.backgroundtool",
+    "productName": "Mabul Background Tool",
+    "files": [
+      "electron/**/*",
+      "app/**/*",
+      "node_modules/**/*",
+      "!node_modules/**/test/**"
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "extraResources": [
+      {
+        "from": "models",
+        "to": "models"
+      }
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.graphics-design"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

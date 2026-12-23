@@ -1,0 +1,46 @@
+name: Build desktop app
+
+# Builds the Windows installer and the macOS app on their own machines, so the
+# native modules (onnxruntime, sharp) match each platform. Download the result
+# from the workflow run's Artifacts section.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Download the model (not stored in git, too large)
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://huggingface.co/onnx-community/BiRefNet_lite/resolve/main
+          dir=models/onnx-community/BiRefNet_lite
+          mkdir -p "$dir/onnx"
+          curl -sSfL -o "$dir/config.json" "$base/config.json"
+          curl -sSfL -o "$dir/preprocessor_config.json" "$base/preprocessor_config.json"
+          curl -sSfL -o "$dir/onnx/model.onnx" "$base/onnx/model.onnx"
+      - name: Build Windows installer
+        if: matrix.os == 'windows-latest'
+        run: npm run dist:win
+      - name: Build macOS app
+        if: matrix.os == 'macos-latest'
+        run: npm run dist:mac-installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+          if-no-files-found: error

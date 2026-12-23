@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mabul background tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Background tool</h1>
+    <p class="note">Everything runs in your browser. Files are not uploaded anywhere.</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-photo" aria-selected="true" aria-controls="panel-photo" data-tab="photo">Photos</button>
+    <button role="tab" id="tab-spin" aria-selected="false" aria-controls="panel-spin" data-tab="spin">Spin videos</button>
+  </nav>
+
+  <main>
+    <section id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
+      <label class="drop">
+        <span>Choose photos</span>
+        <input type="file" id="photo-input" accept="image/*" multiple>
+      </label>
+      <label class="check"><input type="checkbox" id="photo-crop" checked> Crop to the subject with a margin</label>
+      <div id="photo-results" class="grid"></div>
+    </section>
+
+    <section id="panel-spin" role="tabpanel" aria-labelledby="tab-spin" hidden>
+      <label class="drop">
+        <span>Choose a spin video</span>
+        <input type="file" id="spin-input" accept="video/*">
+      </label>
+      <label class="check">Frames
+        <input type="number" id="spin-frames" value="36" min="8" max="72">
+      </label>
+      <label class="check">Output size (px)
+        <input type="number" id="spin-size" value="800" min="200" max="1600" step="50">
+      </label>
+      <div id="spin-status" class="status" aria-live="polite"></div>
+      <div id="spin-results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="model-status" class="note"></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
