@@ -8,8 +8,8 @@
   "scripts": {
     "start": "electron .",
     "dist:mac": "electron-builder --mac --dir",
-    "dist:win": "electron-builder --win",
-    "dist:mac-installer": "electron-builder --mac"
+    "dist:win": "electron-builder --win --publish never",
+    "dist:mac-installer": "electron-builder --mac --publish never"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2"

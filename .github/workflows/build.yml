@@ -12,6 +12,7 @@ on:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
@@ -21,16 +22,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - name: Download the model (not stored in git, too large)
-        shell: bash
-        run: |
-          set -euo pipefail
-          base=https://huggingface.co/onnx-community/BiRefNet_lite/resolve/main
-          dir=models/onnx-community/BiRefNet_lite
-          mkdir -p "$dir/onnx"
-          curl -sSfL -o "$dir/config.json" "$base/config.json"
-          curl -sSfL -o "$dir/preprocessor_config.json" "$base/preprocessor_config.json"
-          curl -sSfL -o "$dir/onnx/model.onnx" "$base/onnx/model.onnx"
+      - name: Download the model (pinned commit, SHA-256 checked; not stored in git, too large)
+        run: node scripts/fetch-model.js
       - name: Build Windows installer
         if: matrix.os == 'windows-latest'
         run: npm run dist:win
